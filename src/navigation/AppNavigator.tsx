@@ -12,6 +12,8 @@ import IdeaDetailScreen from '../screens/IdeaDetailScreen'
 import MarketScreen from '../screens/MarketScreen'
 import GroupsScreen from '../screens/GroupsScreen'
 import GroupFeedScreen from '../screens/GroupFeedScreen'
+import WasteBookScreen from '../screens/WasteBookScreen'
+import QuestionDetailScreen from '../screens/QuestionDetailScreen'
 import ActivityScreen from '../screens/ActivityScreen'
 import ProfileScreen from '../screens/ProfileScreen'
 
@@ -20,7 +22,7 @@ const Tab = createBottomTabNavigator()
 
 function TabIcon({ name, focused, badge }: { name: string; focused: boolean; badge?: number }) {
   const icons: Record<string, string> = {
-    Feed: '◈', Market: '◇', Groups: '⊕', Activity: '◉', Me: '○',
+    Feed: '◈', Book: '▣', Market: '◇', Groups: '⊕', Activity: '◉', Me: '○',
   }
   return (
     <View style={{ alignItems: 'center', gap: 2 }}>
@@ -50,6 +52,15 @@ function FeedStack() {
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="FeedMain" component={FeedScreen} />
       <Stack.Screen name="IdeaDetail" component={IdeaDetailScreen} options={{ presentation: 'card' }} />
+    </Stack.Navigator>
+  )
+}
+
+function WasteBookStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="WasteBookMain" component={WasteBookScreen} />
+      <Stack.Screen name="QuestionDetail" component={QuestionDetailScreen} options={{ presentation: 'card' }} />
     </Stack.Navigator>
   )
 }
@@ -122,6 +133,7 @@ function MainTabs() {
       })}
     >
       <Tab.Screen name="Feed" component={FeedStack} />
+      <Tab.Screen name="Book" component={WasteBookStack} />
       <Tab.Screen name="Market" component={MarketScreen} />
       <Tab.Screen name="Groups" component={GroupsStack} />
       <Tab.Screen name="Activity" component={ActivityScreen} />

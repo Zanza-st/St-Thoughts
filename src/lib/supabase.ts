@@ -93,3 +93,49 @@ export type Group = {
   created_at: string
   user_role?: 'owner' | 'admin' | 'member'
 }
+
+// ── The Waste Book ────────────────────────────────────────────────────────────
+
+export type QuestionStatus = 'open' | 'resolved' | 'shelved'
+
+export type EntrySource =
+  | 'reading'
+  | 'experiment'
+  | 'conversation'
+  | 'thought'
+  | 'rederivation'
+
+export type Question = {
+  id: string
+  user_id: string
+  title: string
+  note: string | null
+  status: QuestionStatus
+  entry_count: number
+  session_seconds: number
+  last_entry_at: string | null
+  resolution: string | null
+  resolved_at: string | null
+  idea_id: string | null
+  is_public: boolean
+  created_at: string
+}
+
+export type QuestionEntry = {
+  id: string
+  question_id: string
+  user_id: string
+  body: string
+  source: EntrySource
+  pass_number: number | null
+  created_at: string
+}
+
+export type QuestionSession = {
+  id: string
+  question_id: string
+  user_id: string
+  duration_seconds: number
+  note: string | null
+  created_at: string
+}
